@@ -1,0 +1,601 @@
+[
+ {
+  "id": "2611.28580",
+  "title": "The Gerards-Schrijver conjecture on the Edmonds-Johnson property is false",
+  "cats": [
+   "math.CO",
+   "cs.DM",
+   "math.OC"
+  ],
+  "conj": [
+   "[Gerards--Schrijver]\\label{conj:GS} A totally half-modular matrix has the EJ property if and only if it has no minor equal to $A_3$ or $A_4$.",
+   "[Q] \\label{q:list} Does a THM matrix have the EJ property if and only if it has no minor equal to $A_3$, $A_4$, $A_6$, $A_6^+$ or $A_7$? More generally, are there finitely many minimal obstructions, up to equivalence?"
+  ]
+ },
+ {
+  "id": "2611.28703",
+  "title": "On non-canonical maximum cliques in the block graphs of orthogonal arrays",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] [{\\cite[Problem 16.4.2]{GM15}}]\\label{prob:Main} Assume that OA$(m,(m-1)^2)$ is an orthogonal array and its orthogonal array graph has non-canonical cliques of size $(m-1)^2$. Do these non-canonical cliques form subarrays that are isomorphic to orthogonal arrays with entries from $\\{1,\\ldots,m-1\\}$?"
+  ]
+ },
+ {
+  "id": "2611.28840",
+  "title": "Congruences modulo powers of $2$ and $3$ for Lin's function $\\text{PDO}_t(n)$",
+  "cats": [
+   "math.NT",
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:sharp} For any $k\\geq3$, there exists an odd integer $\\lambda_k$ such that \\eqref{eq:sharp} holds for any $n\\geq0$."
+  ]
+ },
+ {
+  "id": "2611.28938",
+  "title": "Independent and end-faithful spanning trees in infinite graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Zehavi and Itai~\\cite{ZI}]\\label{conj:finite} For every positive integer $k$, every finite $k$-connected graph has $k$ independent spanning trees rooted at any prescribed vertex.",
+   "[Q] \\label{ques:three} Does every infinite $3$-connected graph have three independent spanning trees rooted at any prescribed vertex?",
+   "[Q] \\label{ques:threefaithful} Does every locally finite $3$-connected graph have three independent end-faithful spanning trees rooted at any prescribed vertex?"
+  ]
+ },
+ {
+  "id": "2611.28952",
+  "title": "Nilpotent tridiagonal matrices with entries in {-1,0,1}",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:deg3} Let $m=2^K-1$ with $K\\ge4$. Then there are exactly $3\\cdot2^{K-1}$ sequences $s\\in\\{-1,1\\}^{m-1}$ with $\\deg D_s=2$, and none with $\\deg D_s=3$. In particular, the eigenvalue zero of $T_m(u)$ never has multiplicity $m-6$."
+  ]
+ },
+ {
+  "id": "2611.29198",
+  "title": "Quaternary games with infinite mis\u00e8re quotients",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:03122slice} In \\texttt{0.3122}, the slice $o(2,2,x,y)$ depends only on $\\bigl(x\\bmod 7,\\ y\\bmod 7,\\ [\\,|x-y|\\le 4]\\bigr)$, a table of $7\\times 7\\times 2=98$ values.",
+   "\\label{conj:algper} For each of the four games \\texttt{0.3102}, \\texttt{0.3122}, \\texttt{0.3123}, \\texttt{0.3312}, taking $t_1=t_2=$ its single--heap period (respectively $5,7,7,3$), the following slices are \\emph{exactly} algebraically periodic (zero contradictions over the tested range): \\begin{itemize} \\item the $2$--heap slice $(0,0)$; \\item every $3$--heap slice $(a,0)$ and $(0,b)$; \\item the diagonal $4$--heap slices $(a,a)$. \\end{itemize}",
+   "\\label{conj:foldfail} Folding the fixed heaps by the period fails: in general $o(a+p,b,x,y)\\neq o(a,b,x,y)$ (contradictions $561$--$1935$ over the tested range). Hence the fixed heaps cannot be reduced modulo the period, consistently with the infinite quotient.",
+   "\\label{conj:depth} The wildness depth of each game is as above. Moreover (all verified numerically) no simpler finite description exists: (i) the three--heap outcome is not eventually periodic in any coordinate (periods $3,4,5,7$ all fail); (ii) the mis\\`ere outcome is neither a function of the normal--play Grundy profile nor of the normal nim--sum (so the normal kernel is infinite); (iii) there is no translation structure $(h+p)\\equiv_{\\cA}(h)+(p)$ for any $p\\le 8$.",
+   "\\label{conj:eightdigit} Among the $65535$ quaternary games of length at most $8$ (with no restriction on the first digit), $15279$ are \\emph{numerically confirmed wild}: each admits an explicit infinite family $(h)\\not\\equiv_{\\cA}(h+p)$ (verified for $h\\le 40$), whose witness varies with $h$ (of the form $(h+a)$ or $(h,h)$). A further $735$ games are \\emph{candidates} (aperiodic single--heap images, but no explicit family was found). The $7$-- and $8$--digit games alone contribute $14805$ confirmed wild and $723$ candidates, i.e.\\ roughly $24\\%$ of all $7$--/ $8$--digit codes are numerically classified as wild. These numbers and classifications are subject to the caveat above.",
+   "[Q] Prove that the quotient of \\texttt{0.3312} is infinite: its identities are $\\om(h,h,h)=\\cN\\iff h\\equiv0\\pmod 3$ and $\\om(h+4,h,h)=1-\\om(h,h,h)$ (verified for $h\\ge 19$). But the full three--heap algebraic periodicity fails: even with the optimal parameters $(p_1,t_1,p_2,t_2)=(29,3,29,3)$ there are $903$ contradictions, e.g.\\ $\\om(33,33,29)=\\cP\\neq\\cN=\\om(30,30,29)$, while the diagonal $\\om(h,h,h)=[h\\equiv0\\bmod 3]$ has period $3$. Thus the diagonal neighbourhood is aperiodic, the slice--wise hierarchical induction does not close, and a new idea is needed.",
+   "[Q] Characterize the bulk of the slice $o(1,2,x,y)$ of \\texttt{0.3123}: it admits no description by $\\bigl(x\\bmod 7,y\\bmod 7,[\\,|x-y|\\le t]\\bigr)$. What is the correct invariant?",
+   "[Q] Determine the precise automaton class that recognizes the outcomes of these games: finite automata do not suffice (\\cite{gamedfa}), since the outcome is not even eventually periodic in any coordinate; does a \\emph{pushdown automaton} (an automaton with an unbounded stack) suffice? Does a ``difference + residue'' representation (taking the differences of the heaps, rather than their absolute values, as coordinates) make the outcome recognizable by a finite automaton?",
+   "[Q] Determine whether the ``weak algebraic periodicity'' of \\cite{gamedfa} for $\\mathbf{0.145}$ and $\\mathbf{0.54}$ is genuine, or likewise an artefact of a too small pre--period---given that, for the four quaternary games, \\emph{all} slices are exactly algebraically periodic once the pre--period is large."
+  ]
+ },
+ {
+  "id": "2611.29397",
+  "title": "Extremal adjacency and distance spectral radii of graph powers",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] Determine the graphs minimizing or maximizing the largest eigenvalue of \\[ A_\\alpha(G^k)=\\alpha\\operatorname{Deg}(G^k)+(1-\\alpha)A(G^k), \\qquad 0\\leq\\alpha<1, \\] among connected graphs of order $n$. For $k=2$, the extremal problem is settled by \\cite{ChenLiWangMeng2019}. For $k\\geq3$, is the path extremal for small $\\alpha$, and how does the answer depend on $\\alpha$?",
+   "[Q] Find analogues of the two main theorems for the signless Laplacian and Laplacian spectral radii of $G^k$. In particular, does the whole-path graft (M2) preserve a useful monotonicity property for either matrix?",
+   "[Q] Determine the extremal trees for $\\rho_k$ and $\\mu_k$ within classes with fixed maximum degree, diameter, or matching number. Such constraints are of particular interest for the distance spectral radius, since the $k$-th power of a star is complete whenever $k\\geq2$.",
+   "[Q] Beyond the largest eigenvalue, determine extremal graphs for the second largest adjacency eigenvalue or the least distance eigenvalue of $G^k$, over connected graphs or trees of order $n$.",
+   "[Q] For which nonnegative nondecreasing functions $f:\\mathbb Z_{\\ge0}\\to[0,\\infty)$ with $f(0)=0$ is the path extremal for the largest eigenvalue of the matrix $[f(\\dist_G(u,v))]_{u,v\\in V(G)}$ among connected graphs of order $n$? The two main theorems correspond to the kernels $f_k(t)=\\mathbf 1[1\\le t\\le k]$ and $f(t)=\\lceil t/k\\rceil$, respectively. The counterexample above shows that monotonicity of $f$ alone does not guarantee the rearrangement inequality used in the adjacency argument."
+  ]
+ },
+ {
+  "id": "2611.29486",
+  "title": "An asymptotic form of Thomasse's directed path conjecture",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Thomass\\'e]\\label[pathconjecture]{conj:path} Let $d$ be a positive integer. Every oriented graph of minimum out-degree at least $d$ contains a directed path of length $2d$."
+  ]
+ },
+ {
+  "id": "2611.29504",
+  "title": "The maximum number of edges in minimal $k$-extendable bipartite graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[{\\cite[Conjecture~8.11]{MDK2026}}]\\label{conj:MDK2026} For every integer $k\\ge1$, there exists an integer $N_k\\le4k^2+2k$ such that every minimal $k$-extendable bipartite graph $G$ with $|V(G)|\\ge N_k$ satisfies $|E(G)|\\le(2k+1)(|V(G)|-2k)/2$."
+  ]
+ },
+ {
+  "id": "2611.29517",
+  "title": "The Eulerian transformation preserves log-convexity",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[{\\cite[Conjecture~5.4]{Liu-Wang-2007}}]\\label{main_conj} If $(x_n)_{n\\geq0}$ is a log-convex sequence, so is $(z_n)_{n\\geq0}$, where $z_n=\\sum_{k=0}^{n}A(n,k)x_k.$"
+  ]
+ },
+ {
+  "id": "2611.29669",
+  "title": "Universal Implications Among $k$-Prime Graph Labelings",
+  "cats": [
+   "math.CO",
+   "math.NT"
+  ],
+  "conj": [
+   "\\label{conj:distinct} For distinct positive integers $i,j$, the classes of $i$-prime and $j$-prime graphs are different.",
+   "\\label{conj:contain} For distinct positive integers $i,j$, if every $i$-prime graph is $j$-prime, then $(i,j)\\in\\{(2,1),(3,1)\\}$."
+  ]
+ },
+ {
+  "id": "2611.29726",
+  "title": "Counting Eulerian Orientations in Regular Graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:lowerbound} Fix an even integer $d \\geq 4$, and let $G$ be any $n$-vertex $d$-regular pseudograph. Then as $n \\rightarrow \\infty$, \\[ \\varepsilon(G) \\geq (1 - o(1)) \\cdot e^{-\\gamma/2} \\Bigl(\\frac{\\pi n}{2\\log_{d-1} n}\\Bigr)^{1/2} \\cdot S_d(n). \\]",
+   "{\\bf (Schrijver~\\cite{Sch83})} \\label{conj:schrijver-degrees} Let $G$ be an $n$-vertex graph with even degrees $d_1,d_2,\\dots,d_n$, with no loops or multiple edges. Then \\[ \\varepsilon(G)\\le \\prod_{i=1}^n \\varepsilon(K_{d_i+1})^{1/(d_i+1)}. \\]",
+   "\\label{conj:cycle-upper} For each fixed even $d\\ge4$ there exists a constant $c_d$ such that for any $n$-vertex $d$-regular pseudograph $G$, $$\\varepsilon(G) \\leq \\exp(c_d \\cdot \\ell(G)) \\cdot S_d(n).$$"
+  ]
+ },
+ {
+  "id": "2611.29782",
+  "title": "Commutative bishuffle algebras and Pattern Avoidance",
+  "cats": [
+   "math.CO",
+   "math.AC",
+   "math.QA"
+  ],
+  "conj": [
+   "[Conjecture~\\ref{conj:noeth-hooks}]\\label{introconj:noeth} Every $\\bS$-symmetric commutative bishuffle algebra other than $\\cS$ itself is Noetherian.",
+   "\\label{conj:noeth-hooks} For all $k,l\\ge0$ the algebra $\\cA_{k,l}=\\cS/\\cJ_{k,l}$ is Noetherian. Equivalently, by Lemma~\\ref{lem:sym-in-hook}, every $\\bS$-symmetric commutative bishuffle algebra other than $\\cS$ itself is Noetherian."
+  ]
+ },
+ {
+  "id": "2611.29860",
+  "title": "Cylindrical dimers and monomial immanants",
+  "cats": [
+   "math.CO",
+   "math.RT"
+  ],
+  "conj": [
+   "\\label{conj:epositive} Every dimer superposition polynomial $F_{\\mm}(x_1,\\ldots,x_r)$ belongs to $\\NN[e_1,\\ldots,e_r]$."
+  ]
+ },
+ {
+  "id": "2611.29890",
+  "title": "Parking Functions inspired by board games",
+  "cats": [
+   "math.CO",
+   "math.NT"
+  ],
+  "conj": [
+   "[Q] For $\\pi\\in\\mathcal{\\Sym}_{n}$, what is the minimum value of $|\\Out_{B}^{-1}(\\pi)|$? Moreover, which outcomes achieve the minimum value?",
+   "[Q] For fixed $k\\in\\mathbb{N}$, can $|\\Out_{B}^{-1}(12\\cdots(k-1)(k)(n)(n-1)\\cdots(k+2)(k+1))|$ for $n>k$ be expressed as a sum involving Motzkin numbers whose indices depend on $n$?",
+   "[Q] Determine counts or bounds for the numbers $N_{M}(Y)$ and $N_{B}(Y)$ for multisets $Y$.",
+   "[Q] For $n$ cars, can we characterize and enumerate the preference lists that have the same displacement multiset under the backgammon and Monopoly parking schemes?",
+   "[Q] How do our results on backgammon and Monopoly parking functions change if we are allowed to consider more spots than cars?"
+  ]
+ },
+ {
+  "id": "2611.29929",
+  "title": "Local Limits and Structures of Nearest-Predecessor Random Graphs",
+  "cats": [
+   "math.PR",
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:directionless-K-degree-tail} For fixed \\(K\\geq1\\), let \\[ D^{(K)}:=\\deg_{G_\\infty^{(K)}}(0). \\] There exist \\(B_K>0\\) and \\(\\rho_K\\in(0,1)\\) such that \\[ \\P\\!\\left(D^{(K)}=K+m\\right)\\sim B_K\\rho_K^m \\qquad (m\\to\\infty). \\]"
+  ]
+ },
+ {
+  "id": "2611.30030",
+  "title": "Evidence Toward a Conjecture in List Recoverability of Folded Reed--Solomon Codes",
+  "cats": [
+   "cs.IT",
+   "math.CO"
+  ],
+  "conj": [
+   "[See Conjecture 3.6 \\cite{CZ25}]\\label{conj:main} For any constants $\\epsilon>0, \\ell\\ge 2, L+1=\\ell^a, a\\in\\mathbb{N}^{\\ge 2}, R\\leq \\frac{a-1}{a}$ and a generator $\\gamma$ of $\\mathbb{F}^{\\times}_q$, there exists a constant $C$ such that if $s\\ge C$, $\\frac{k-1}{s}\\ge a$, and $n$ is sufficiently large, then any rate $R=\\frac{k}{sn}$ folded Reed--Solomon code $\\mathsf{FRS}^{(s,\\gamma)}_{n,k}(\\alpha_1,\\alpha_2,\\dots,\\alpha_n)$ with appropriate evaluation points in $\\mathbb{F}_q$ is $(\\rho-\\epsilon,\\ell, L)$-list-recoverable, where \\[\\rho=\\frac{L+1-\\ell}{L+1}\\left(1-\\frac{aR}{a-1}\\right).\\]"
+  ]
+ },
+ {
+  "id": "2611.30174",
+  "title": "Products of translates: bounds and constructions",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{t31} For every $\\epsilon>0$, there exists a positive constant $C_\\epsilon$ such that, for any $D\\subset\\bbr$ with $|D|\\sim N$, $$ \\sup_{d\\in D}|(A+d) (A+d)|\\ge C_\\ep |A|^{2-\\ep} $$ holds for any finite nonempty set $A\\sset\\bbr$."
+  ]
+ },
+ {
+  "id": "2611.30248",
+  "title": "Hypergraph Ramsey Numbers via Oriented Palette Constructions",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] [Mubayi and Suk \\cite{MSsurvey}]\\label{prob:MS} For each $k\\ge3$, does there exist $c_k>0$ such that $r_k(B^{(k)},n)>2^{c_kn\\log n}$ for all sufficiently large $n$?"
+  ]
+ },
+ {
+  "id": "2611.30333",
+  "title": "Alpha-points of a putative binary $q$-analog of the Fano plane",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] Improve the constant $41$ of Theorem~\\ref{thm:41}. Every bound $|\\X_H|\\ge t$ transfers to designs via Lemma~\\ref{lem:griesmer}, and for instance $t=56$ would give $|\\N|\\ge116$ and $|\\A|\\le11$.",
+   "[Q] What is the maximum number of $\\beta$-flats in a hyperplane section? By Theorem~\\ref{thm:41} it is at most $22$, and $15$ is attained (Appendix~\\ref{app:section})."
+  ]
+ },
+ {
+  "id": "2611.30371",
+  "title": "The limit shape of uniform random antichains in $[0,1]^d$",
+  "cats": [
+   "math.PR",
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:bounded-chains} For every fixed $d\\ge3$ and $K\\ge2$, as $n\\to\\infty$, \\begin{equation}\\label{eq:bounded-chains-counting} |\\cC_{n,K}|=(n!)^{d-1-\\frac1{d-1}} \\left(\\beta_d' K^{\\frac d{d-1}}\\right)^n e^{o(n)}, \\end{equation} where $\\beta_d'$ is the counting constant in Proposition~\\ref{cor:counting}. Moreover, the corresponding permuton $\\mu_{n,K}^{\\mathrm{rk}}$ converges weakly in probability to $\\mu^\\ast$.",
+   "[Q] \\label{ques:constant} What are the values of $\\beta_d$, or equivalently $\\gamma_d$, for $d\\ge3$? Additionally, determine the order of the remainder \\[ \\log a_n+\\frac{n}{d-1}\\log n-\\beta_dn. \\] In particular, what is the weak-order interval constant $\\beta_3'$, and is the remainder $O(\\sqrt n)$ when $d=3$?",
+   "[Q] What are the typical orders of $T_n$ and $d_{\\rm H}(A_n,\\overline{\\cS_d})$ under $\\P_n$? Do these quantities have nondegenerate limiting distributions after suitable centering and rescaling?",
+   "[Q] For fixed $d\\ge3$ and a smooth function $g:[0,1]^d\\to\\R$, determine the normalization and limiting distribution of \\[ \\int g\\dd\\widehat\\mu_n -\\E_n\\left[\\int g\\dd\\widehat\\mu_n\\right]. \\] For which such $g$ is the limiting distribution Gaussian? %\\notea{(I don't understand the importance of this last phrase: do you expect the normalised averages to be Gaussian?)}\\minjae{(I mean Gaussian fluctuation/CLT is universal; I added one example above, and it usually captures some sort of independence.)}",
+   "[Q] \\label{ques:universality} For which patterns $\\tau$ of size at least $3$ is $\\mu^\\ast$ (or its reflection in some coordinate axes) the permuton limit of uniform $\\tau$-avoiding $d$-permutations?",
+   "[Q] Which finite families of forbidden $d$-dimensional permutation patterns, with nonempty avoidance classes for every $n$, give uniform classes whose permutons converge to $\\mu^\\ast$, possibly after reflecting coordinate axes? %"
+  ]
+ },
+ {
+  "id": "2611.30506",
+  "title": "Functionals commuting with reparametrizations",
+  "cats": [
+   "math.AG",
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:truncated_solutions} \\vupe{For $\\ell\\ge \\binom{n+1}{2}$, we have $\\dim(\\cS^n_\\ell)=n!$.}"
+  ]
+ },
+ {
+  "id": "2611.30512",
+  "title": "A one-third bound for domination in cubic graphs of girth at least six",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "Every cubic graph $G$ of order $n$ and girth at least six satisfies $\\gamma(G)\\le n/3$."
+  ]
+ },
+ {
+  "id": "2611.30684",
+  "title": "Positivity and multivariate extensions of two-parameter Askey-Wilson moments",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:main} \\cite[Conjecture~1]{KS14} The coefficients of \\( \\tau_{2n}(A, C; q) \\) are nonnegative integers.",
+   "Let \\( \\lambda\\in\\Par_n \\). Then the minimal numerator of the coefficient of \\( s_\\emptyset(\\x_n)=1 \\) in the Schur expansion of \\( p^\\nu_\\lambda(\\x_n) \\) has nonnegative integer coefficients up to an overall sign."
+  ]
+ },
+ {
+  "id": "2611.30791",
+  "title": "Joint statistics on vexillary involutions via Fulton's essential set",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:vexrec} % For every $n\\ge1$, % \\[ % \\sum_{i=0}^{5}P_i(n,t)\\,v_{n+i}(t)=0, % \\] % where $P_0,\\dots,P_5\\in\\Z[n,t]$ are the polynomials given in % Appendix~\\ref{app:rec}. %"
+  ]
+ },
+ {
+  "id": "2611.30861",
+  "title": "The spectrum of codegree Tur\u00e1n densities of 3-graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Mubayi--Zhao~\\cite{MZ07}] \\label{conj:MZ} For every integer $k\\geq 3$ and every real number $\\alpha\\in[0,1)$, there exists an infinite family $\\mathcal{F}$ of $k$-graphs such that \\[ \\gamma(\\mathcal{F})=\\alpha, \\qquad\\text{and}\\qquad \\gamma(\\mathcal{F}')>\\alpha \\quad\\text{for every finite }\\mathcal{F}'\\subseteq\\mathcal{F}. \\]"
+  ]
+ },
+ {
+  "id": "2611.30899",
+  "title": "The number of non-isomorphic spanning trees in regular graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "There is an absolute constant $C>0$ such that every connected $d$-regular graph $G$ on $n$ vertices with $d\\geq 2$ satisfies \\[ \\tiso(G)\\geq\\alpha^n\\exp\\left(-C\\frac{\\log d}{d}\\,n\\right). \\]"
+  ]
+ },
+ {
+  "id": "2611.31067",
+  "title": "$k$-ary Legendre pairs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "Ternary Legendre pairs exist for every admissible length $\\ell\\equiv -1\\pmod 3$."
+  ]
+ },
+ {
+  "id": "2611.31151",
+  "title": "Standard graded nearly Gorenstein Ehrhart rings have unimodal $h$-vectors",
+  "cats": [
+   "math.AC",
+   "math.CO"
+  ],
+  "conj": [
+   "[{\\cite[Conjecture~1.5]{H89}, \\cite[Conjecture~4~(a), p.~512]{S89}}]\\label{conj:classical} Every standard graded Gorenstein domain over a field has a unimodal $h$-vector.",
+   "\\label{conj:unimodality} Every standard graded nearly Gorenstein domain over a field has a unimodal $h$-vector."
+  ]
+ },
+ {
+  "id": "2611.31328",
+  "title": "Ternary Perfect $2$-Burst-Correcting Codes",
+  "cats": [
+   "cs.IT",
+   "math.CO"
+  ],
+  "conj": [
+   "Let $q$ be a prime power and let $1 < b <n$. If an acyclic linear code over $\\F_q$ is perfect $b$-burst-correcting, then $b=2$, $q \\in \\{2,3\\}$, and its redundancy is at least 5."
+  ]
+ },
+ {
+  "id": "2611.31946",
+  "title": "Finiteness and completeness of $g$-fans for real-weighted quivers",
+  "cats": [
+   "math.RT",
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:TD-TSC} Every weighted quiver with the totally DB2-property has the totally SC-property."
+  ]
+ },
+ {
+  "id": "2611.32201",
+  "title": "The backtrackless circuits of $D(k,q)$ obtained by lifting",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conmain} For $k\\geq 2$ and $q\\geq4$, the girth of $D(k,q)$ is equal to $g_k$."
+  ]
+ },
+ {
+  "id": "2611.32276",
+  "title": "Weak oddness to resistance ratios in snarks",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "{\\rm \\cite{FiolMazzuoccoloSteffen2018} \\label{con_oddness_resistance} Let $G$ be a bridgeless cubic graph. Then $\\omega(G)\\leq 2r(G)$.}",
+   "{\\rm \\cite{FiolMazzuoccoloSteffen2018} \\label{con_weakoddness_resistance} Let $G$ be a bridgeless cubic graph. Then $\\omega'(G)\\leq 2r(G)$.}",
+   "[Q] {\\rm Is the bound $\\omega'(G) < 2r(G)$ asymptotically sharp?}"
+  ]
+ },
+ {
+  "id": "2611.32318",
+  "title": "The Orientable Genus of Generalized Corona Graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] Determine $\\delta(H)$ for further infinite families of non-planar graphs. The generalized Petersen graphs and the hypercubes $Q_n$ are natural candidates, and Table~\\ref{tab:computed} gives data. By Proposition~\\ref{prop:deltaK}, $\\delta$ is known for $K_p$ and $K_{p,p}$.",
+   "[Q] Is there a better bound than $c-1$ for planar $H$ in Proposition~\\ref{prop:cover}, in terms of the vertex-face structure of $H$? The dodecahedron shows that $c-1$ is not sharp. More generally, how does $\\gamma(K_1+H)$ depend on the faces needed to cover the vertices in embeddings of $H$ of higher genus?",
+   "[Q] White's conjecture states that $$\\gamma(K_{l,m,n})=\\ceil{(l-2)(m+n-2)/4}$$ for $l\\ge m\\ge n$. A proof for all $K_{p,q,1}$ would determine $\\gamma(G\\circ K_{p,q})$ completely (Proposition~\\ref{prop:unbal})."
+  ]
+ },
+ {
+  "id": "2611.32366",
+  "title": "A Sylow reduction for isomorphisms of Cayley graphs on abelian groups of cube-free order",
+  "cats": [
+   "math.CO",
+   "math.GR"
+  ],
+  "conj": [
+   "[Q] [{Dobson~\\cite{dobson2018}}]\\label{prob: dobson} Suppose that the group generated by $G_L$ and $f^{-1}G_Lf$ admits a complete sequence of normal block systems. Does the isomorphism problem for Cayley digraphs on an abelian group of cube-free order reduce to the corresponding problem for its Sylow subgroups?"
+  ]
+ },
+ {
+  "id": "2611.32429",
+  "title": "Homothetic Copies of Polytopes and Binomial Barcodes",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:all-effective} Every finite poset with at least two elements admits an effective barcode."
+  ]
+ },
+ {
+  "id": "2611.32465",
+  "title": "A sharp form of Welsh's log-concavity inequality for chromatic polynomials",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj} For any graph $G$ and $k\\in \\N$, $P_G(k)^2 \\ge P_G(k-1)P_G(k+1)$.",
+   "[\\cite{DKT}] \\label{conj1} For any graph $G$ of order $n$, $P_G(x)^2 \\ge P_G(x-1)P_G(x+1)$ for all real $x\\ge n$."
+  ]
+ },
+ {
+  "id": "2611.32559",
+  "title": "On unique realisations of graphs under symmetry constraints",
+  "cats": [
+   "math.CO",
+   "math.MG"
+  ],
+  "conj": [
+   "\\label{conj} For any non-trivial symmetry group $\\tau(\\Gamma)$ in $\\mathbb{R}^d$, if the group acts freely on the vertex set, and the number of vertex orbits is at least $d+1$, then the $\\tau(\\Gamma)$-symmetric global rigidity is a $\\tau(\\Gamma)$-generic property."
+  ]
+ },
+ {
+  "id": "2611.32730",
+  "title": "A degree-sum condition for paths through prescribed vertices",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Faudree--Faudree--Gould--Jacobson--Magnant \\cite{FFGJM}]\\label{conj:ffgjm} Let $G$ be a $k$-connected graph of order $n$, where $k\\ge3$. If $\\delta(G)>(n+k^2-2k)/k$ and $\\delta(G)\\ge\\alpha(G)+k-2,$ then $G$ is hamiltonian-connected."
+  ]
+ },
+ {
+  "id": "2611.32794",
+  "title": "Spanning cyclability of split graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "(Dai et al. \\cite{07}) \\label{Conjecture 1.5} Let $G$ be a $K_{1,r+1}$-free split graph with at least three vertices. If $G$ is $r$-connected, then $G$ is Hamiltonian.",
+   "(Liu et al. \\cite{06}) \\label{Conjecture 1.7} Let $r\\ge 3$ be an integer. Every $r$-connected $K_{1,r}$-free split graph is Hamilton-connected.",
+   "(Ryj\\'a\\v{c}ek et al. \\cite{18}) \\label{Conjecture 1.10} Every $4$-connected $\\{K_{1,4}, K_{1,4}+e\\}$-free graph with minimum degree at least $6$ is Hamiltonian.",
+   "(Ryj\\'a\\v{c}ek et al. \\cite{18}) \\label{Conjecture 1.11} Every $4$-connected line graph with minimum degree at least $5$ is Hamiltonian.",
+   "(Tian et al. \\cite{19}) \\label{Conjecture 1.13} Let $r \\ge 3$ be an integer. Every $r$-connected $\\{K_{1,r+1}, K_{1,r+1}+e\\}$-free split graph with vertices at least $2r+7$ is Hamilton-connected."
+  ]
+ },
+ {
+  "id": "2611.33154",
+  "title": "Dominoes tiling a common figure",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:higher-dim} Let $d\\geq 3$ and $D_1,\\ldots,D_k\\subset\\ZZ^d$ be APs. Then there exists a finite non-empty $B\\subset\\ZZ^d$ that is tileable by every $D_i$."
+  ]
+ },
+ {
+  "id": "2611.33540",
+  "title": "Graphon hitting times: connectivity and minimum degree",
+  "cats": [
+   "math.CO",
+   "math.PR"
+  ],
+  "conj": [
+   "Let $W$ be a connected graphon such that $\\lim_{t\\to 0}\\frac{g_W(t)}{t}=0$. Then, for every $K\\ge 2$, \\[\\lim_{n\\to\\infty}\\mathbb P\\big(\\tau_{K-\\mathrm{conn}}(W)=\\tau_K(W)\\big)=1.\\]",
+   "Let $W$ be a graphon satisfying~\\ref{ham:1}--\\ref{ham:3}. Then, \\[\\lim_{n\\to\\infty}\\mathbb P\\big(\\tau_{\\mathrm{Ham}}(W)=\\tau_2(W)\\big)=1.\\]"
+  ]
+ },
+ {
+  "id": "2611.33572",
+  "title": "Reflection subgroups and the Lookup Conjecture",
+  "cats": [
+   "math.CO",
+   "math.AG",
+   "math.RT"
+  ],
+  "conj": [
+   "[Lookup Conjecture \\cite{BG}] \\label{conj:lookup} Let $\\mathcal{G}$ be a complex reductive group with Weyl group $W$, and let $x \\leq w$. If \\begin{equation} \\label{eq:lookup-hypothesis} q_w(y)=0 \\qquad \\text{for all $y \\in \\{x\\} \\cup \\{tx \\mid x<tx \\leq w, t \\in T\\}$} \\end{equation} then $X_w$ is rationally smooth at $x\\mathcal{B}$."
+  ]
+ },
+ {
+  "id": "2611.33575",
+  "title": "Reflections in graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "\\label{conj:reflection-length-invariant} The number of permutation cycles is a graph invariant for $\\mathrm{Av}(3421, 4312)$.",
+   "\\label{conj:cycle-type-invariant} Cycle type is a graph invariant for $\\mathrm{Av}(3421, 4312)$.",
+   "[Q] \\label{q:backtracking} For which graphs does backtracking provide an advantage when emptying the graph by edge reflections?",
+   "[Q] \\label{q:graph-invariant} For which permutation classes $\\mathcal{C}$ is reflection length a graph invariant, meaning that $G_\\sigma \\cong G_\\tau$ implies $\\ell'(\\sigma) = \\ell'(\\tau)$ for all $\\sigma, \\tau \\in \\mathcal{C}$?",
+   "[Q] \\label{q:cycle-type} For which permutation classes does $G_\\sigma \\cong G_\\tau$ imply that $\\sigma$ and $\\tau$ have the same cycle type?",
+   "[Q] \\label{q:equality} For which permutations does $\\ell'(\\pi) = \\graphrefl(G_\\pi)$?",
+   "[Q] \\label{q:ordered-graphs} What is the right analogue of edge reflections for ordered graphs, and what can be said about it?"
+  ]
+ },
+ {
+  "id": "2611.33681",
+  "title": "Generalized oriented chromatic numbers and directed generalized coloring numbers of graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] \\label{CON--dd-+-} For any graph $G$, are there linear functions $f, g$, such that for any $k \\ge 1$ we have $\\overrightarrow{\\col}_{k}\\left( G\\right) \\le f(\\overrightarrow{\\col}^+_{k}\\left( G\\right))$ and $\\overrightarrow{\\wcol}_{k}\\left( G\\right) \\le g( \\overrightarrow{\\wcol}^+_{k}\\left( G\\right))?$ In particular, do the following inequalities hold: $\\overrightarrow{\\col}_{k}\\left( G\\right) \\le 2\\overrightarrow{\\col}^+_{k}\\left( G\\right)$ and $\\overrightarrow{\\wcol}_{k}\\left( G\\right) \\le 2 \\overrightarrow{\\wcol}^+_{k}\\left( G\\right)?$",
+   "[Q] \\label{half2} For any graph $G$, any $k \\ge 1$, is there an orientation $\\vec{G}$ of $G$ such that $$\\overrightarrow{\\col}^+_{k}\\left( \\vec{G}\\right) = \\left\\lceil \\frac{ \\overrightarrow{\\col}_{k}\\left( G\\right)}{2} \\right\\rceil, ~ ~ \\overrightarrow{\\wcol}^+_{k}\\left( \\vec{G}\\right) = \\left\\lceil \\frac{ \\overrightarrow{\\wcol}_{k}\\left( G\\right)}{2} \\right\\rceil?$$"
+  ]
+ },
+ {
+  "id": "2611.33694",
+  "title": "Topological Clique Exclusion in Positively Curved Graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] [\\cite{SongDraft}, 4.1] Let $t\\ge5$. Is there a function $g(t)$ such that every connected graph $G$ with no topological $K_t$ minor, minimum degree at least $t-1$, and positive Lin--Lu--Yau curvature on every edge satisfies $\\Delta(G)\\le g(t)$ and hence $|V(G)|\\le g(t)^{2g(t)(g(t)-1)}$?"
+  ]
+ },
+ {
+  "id": "2611.33921",
+  "title": "A degree-stability method for the $p$-spectral Tur\u00e1n-type problem for disjoint color-critical graphs",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] \\label{problem} %Does the graph $K_{t-1}\\vee T_{n-t+1,r}$ remain extremal for the variational parameter $\\lambda^{(p)}(G)$ for $p>1$ and sufficiently large $n$? Let $F_{1},\\ldots, F_{t}$ be pairwise vertex-disjoint color-critical graphs with $\\chi(F_{i})=r+1$ for all $i\\in[t]$, where $r\\geq2$. Is it true that $\\mathrm{EX}_{\\lambda}^{(p)}(n,\\cup_{i=1}^{t}F_{i})=\\{K_{t-1}\\vee T_{n-t+1,r}\\}$ for $p>1$ and sufficiently large $n$?"
+  ]
+ },
+ {
+  "id": "2611.33966",
+  "title": "PatternMiner: Automated Mathematical Discovery Through LLM-Guided Training and Interpretation of Small Models",
+  "cats": [
+   "cs.AI",
+   "math.CO"
+  ],
+  "conj": [
+   "[LLM-generated] \\label{conj:kl-descent} For every uncompressible pair $x\\leq w$ in $S_{12}$ with length difference thirteen, connected transposition graph, three cycles in $x^{-1}w$, and $\\mu(x,w)>0$, every common right descent $s$ satisfies $\\mu(x,w)-\\mu(xs,ws)\\leq4$.",
+   "\\label{conj:kl-genus-zero} For every uncompressible type-A interval $[x,w]$ with connected transposition graph and odd length $d$, if $G(x,w)=0$, then \\[ [q^{(d-1)/2}]P_{x,w}(q)\\leq1. \\]"
+  ]
+ },
+ {
+  "id": "2611.34174",
+  "title": "Equivariant $K$-homology of affine Grassmannians of orthogonal groups",
+  "cats": [
+   "math.AG",
+   "math.CO",
+   "math.KT",
+   "math.RT"
+  ],
+  "conj": [
+   "\\label{conj:D} We have the following $\\Z$-algebra isomorphism: $$g\\Gamma_{\\Spin_{2n}(\\C)}\\cong {K_*(\\Gr_{\\Spin_{2n}(\\C)})}/{I_{\\Spin}}.$$",
+   "We have the following $\\Z$-algebra isomorphism: $$\\Gamma_{\\Spin_{2n}(\\C)}\\cong {H_*(\\Gr_{\\Spin_{2n}(\\C)})}/{J_{\\Spin}}.$$",
+   "For every affine Grassmannian element \\(w\\in \\Wafgr\\), there exist nonnegative integers \\(a_{w,\\lambda}\\) and \\(b_{w,\\lambda}\\) such that \\begin{align} \\tgd{w}{n}(y)&=\\sum_{\\lambda\\in \\SP:~|\\lambda|\\leq\\ell(w)}(-1)^{\\ell(w)-|\\lambda|}a_{w,\\lambda}\\widetilde{gd}_{\\lambda}(y),\\\\ \\tgq{w}{n}(y)&=\\sum_{\\lambda\\in \\SP:~|\\lambda|\\leq \\ell(w)}(-1)^{\\ell(w)-|\\lambda|}b_{w,\\lambda}\\widetilde{gd}_{\\lambda}(y). \\end{align}"
+  ]
+ },
+ {
+  "id": "2611.34180",
+  "title": "A note on characterization of S4 x C2^n",
+  "cats": [
+   "math.GR",
+   "math.CO"
+  ],
+  "conj": [
+   "For every non-trivial finite group $G_1$ whose order is not square-free there exists a finite group $G_2$ such that $|G_1|=|G_2|$, $\\text{Iso}(G_1)\\cong \\text{Iso}(G_2)$ and $G_1\\not\\cong G_2$.",
+   "For every non-trivial finite solvable group $G_0$ there are infinitely many finite groups $G$ such that $G\\not \\cong G_0$ and $\\text{Iso}(G)\\cong \\text{Iso}(G_0)$."
+  ]
+ },
+ {
+  "id": "2611.34299",
+  "title": "Cooperative colorings of cycles and uniform cycle factors",
+  "cats": [
+   "math.CO"
+  ],
+  "conj": [
+   "[Q] \\label{question:cycles} Is there a combinatorial proof that any three cycles on the same vertex set have a cooperative coloring?",
+   "[Q] \\label{question:factors} Let $\\ell\\geq3$. Do any three graphs on the same vertex set, each of which is a disjoint union of cycles of length $\\ell$, have a cooperative coloring?"
+  ]
+ },
+ {
+  "id": "2611.34537",
+  "title": "Hall's condition between adjacent levels of the face lattice of the permutohedron",
+  "cats": [
+   "math.CO",
+   "cs.DM"
+  ],
+  "conj": [
+   "\\label{conj:hall} Hall's condition holds for every $n$ and every $j$."
+  ]
+ }
+]

@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\qi}[1]{[#1]_q}
+\newcommand{\Match}{\mathrm{Match}}
+\newcommand{\nest}{\operatorname{ne}}
+\newcommand{\cro}{\operatorname{cr}}
+
+\title{Modified skew Dyck paths, nestings of matchings,\\ and a continued fraction of Gutkovskiy\\[4pt]
+\large A proof of the conjectured generating function of OEIS A230823}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{modified skew Dyck path} is a lattice path in the first quadrant that starts at the origin,
+ends on the $x$-axis, uses the steps $U=(1,1)$, $D=(1,-1)$ and $A=(-1,1)$, and never uses an $A$-step
+and a $D$-step consecutively (so the path never runs back along the segment it has just traversed).
+These paths are counted by OEIS A230823 (D.~Scambler and A.~P.~Heinz, 2013).
+In 2017 I.~Gutkovskiy conjectured that their generating function is
+\[
+\sum_{n\ge 0} a(n)x^n \;=\; \cfrac{1}{1-\cfrac{x}{1-\cfrac{x+x^2}{1-\cfrac{x+x^2+x^3}{1-\cdots}}}} .
+\]
+We prove this conjecture. More precisely, we show that the number of modified skew Dyck paths of semilength $n$
+with exactly $k$ steps $A$ equals the number of perfect matchings with $n-k$ arcs and $k$ nestings
+(equivalently, $k$ crossings). This gives a combinatorial meaning to the triangle OEIS A274404.
+The proof has four steps. First, the paths are encoded by ``column sequences'' $0=h_0,h_1,\dots,h_u=0$
+with $0\le h_c\le 2c$. Second, the transfer vectors of this encoding are identified with first-arc
+statistics of matchings, using Hermite histories and a short bilinear identity for $q$-Hermite polynomials.
+Finally, Flajolet's continued fraction theorem is applied.
+\end{abstract}
+
+\section{The conjecture and the result}
+
+\begin{definition}\label{def:path}
+Let $n\ge 0$. A \emph{modified skew Dyck path of semilength $n$} is a word $w=w_1\cdots w_{2n}$ over
+$\{U,D,A\}$ such that the walk $P_0=(0,0)$, $P_t=P_{t-1}+\mathrm{step}(w_t)$, with
+$U=(1,1)$, $D=(1,-1)$ and $A=(-1,1)$, satisfies:
+\begin{itemize}
+\item[(M1)] $P_t\in\mathbb Z_{\ge 0}^2$ for all $t$ (first quadrant);
+\item[(M2)] the $y$-coordinate of $P_{2n}$ is $0$ (the path ends on the $x$-axis);
+\item[(M3)] $w$ contains no factor $AD$ and no factor $DA$. The vectors $A$ and $D$ are opposite, so the
+condition says the $A$-steps and $D$-steps never overlap.
+\end{itemize}
+We write $a(n)$ for the number of such paths and $a(n,k)$ for the number with exactly $k$ letters $A$.
+\end{definition}
+
+This is the definition used to compute the data of OEIS A230823 (Maple and Mathematica programs of
+A.~P.~Heinz and J.-F.~Alcover in that entry), and $a(n,k)$ is the triangle A274404.
+Since $y(P_{2n})=\#U+\#A-\#D=0$ and $\#U+\#A+\#D=2n$, every such path has exactly $n$ letters $D$.
+The sequence begins $1,1,2,6,20,73,281,1124,4627,19474,\dots$.
+
+\begin{conjecture}[I.~Gutkovskiy, OEIS A230823, 8 June 2017]\label{conj}
+\[
+\sum_{n\ge0}a(n)x^n=\cfrac{1}{1-\cfrac{c_1}{1-\cfrac{c_2}{1-\cfrac{c_3}{1-\cdots}}}},
+\qquad c_k=x+x^2+\cdots+x^k .
+\]
+\end{conjecture}
+
+For a perfect matching $M$ of $[2m]=\{1,\dots,2m\}$ (a set of $m$ disjoint pairs, called \emph{arcs}, $(i,j)$ with $i<j$),
+a \emph{nesting} is a pair of arcs $(i,j),(i',j')$ with $i<i'<j'<j$, and a \emph{crossing} is a pair with
+$i<i'<j<j'$. Write $\nest(M)$ and $\cro(M)$ for their numbers and $|M|=m$. Let
+$\qi{k}=1+q+\cdots+q^{k-1}$ and $\qi{k}!=\qi1\qi2\cdots\qi k$.
+
+\begin{theorem}\label{thm:main}
+For all $n,k\ge 0$,
+\[
+a(n,k)=\#\{M\in\Match[2(n-k)] : \nest(M)=k\}=\#\{M\in\Match[2(n-k)] : \cro(M)=k\}.
+\]
+Equivalently, as formal power series in $t$ and $q$,
+\begin{equation}\label{eq:bivariate}
+\sum_{n,k\ge0}a(n,k)\,t^{\,n-k}q^{k}\;=\;\sum_{M}t^{|M|}q^{\nest(M)}\;=\;
+\cfrac{1}{1-\cfrac{t\qi1}{1-\cfrac{t\qi2}{1-\cfrac{t\qi3}{1-\cdots}}}} ,
+\end{equation}
+where $M$ runs over all perfect matchings of all even sizes. Setting $t=q=x$ gives Conjecture~\ref{conj}, since
+$x\,[k]_x=x+x^2+\cdots+x^k=c_k$ and $\sum_{k}a(n,k)x^{n-k}x^k=a(n)$.
+\end{theorem}
+
+The continued fraction in \eqref{eq:bivariate} is the classical Touchard--Riordan continued fraction. Its
+coefficients $T_m(q)=\sum_{M\in\Match[2m]}q^{\cro(M)}$ are the moments of the continuous $q$-Hermite polynomials
+\cite{Touchard,Riordan,ISV}. So Theorem~\ref{thm:main} also says that Gutkovskiy's series is
+$\sum_m x^mT_m(x)$.
+
+\begin{example}
+For $n=5$ there are $73=42+28+3$ paths, with $0,1,2$ letters $A$. The matchings with $5$ arcs and no nesting
+number $C_5=42$, those with $4$ arcs and one nesting number $28$, and those with $3$ arcs and two nestings number $3$.
+The three paths with two $A$'s are $UUAAUDDDDD$, $UAUAUDDDDD$ and $UDUAAUDDDD$.
+\end{example}
+
+\section{Column sequences}
+
+\begin{lemma}[column encoding]\label{lem:columns}
+For $u\ge1$ let $\mathcal H_u$ be the set of integer sequences $(h_0,h_1,\dots,h_u)$ with
+$h_0=h_u=0$ and $0\le h_c\le 2c$ for $0<c<u$; put $\mathcal H_0=\{(0)\}$.
+There is a bijection between modified skew Dyck paths with exactly $u$ letters $U$ and $\mathcal H_u$.
+Under this bijection
+\[
+\#A=\sum_{c=1}^{u}\bigl(h_c-h_{c-1}-1\bigr)^+ ,\qquad \#D=u+\#A ,
+\]
+where $z^+=\max(z,0)$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a path with $u\ge1$ letters $U$. Since $P_0=(0,0)$, the first step can be neither $D$ (by (M1), $y\ge0$)
+nor $A$ (by (M1), $x\ge0$), so $w_1=U$. Write $w=Uz_1Uz_2\cdots Uz_u$ with $z_c\in\{A,D\}^*$.
+By (M3), each $z_c$ is a pure run: $z_c=A^m$ or $z_c=D^m$ for some $m\ge0$.
+
+Every step adds $0$ or $2$ to the quantity $x+y$, and only $U$ adds $2$. Hence after any prefix,
+$x+y=2\cdot\#U$. Let $h_c$ be the $y$-coordinate after the prefix $Uz_1\cdots Uz_c$, with $h_0=0$. The point there is
+$(2c-h_c,\,h_c)$. Right after the $U$ of column $c$ the point is $(2c-1-h_{c-1},\,h_{c-1}+1)$.
+Along $z_c=A^m$ the $x$-coordinate decreases and $y$ increases. Along $z_c=D^m$ the $x$-coordinate increases and $y$ decreases.
+So in each column the minimum of $x$ and the minimum of $y$ are attained at the column's start or end.
+Therefore (M1) holds if and only if $h_c\ge0$ and $2c-h_c\ge0$ for all $c$.
+(Right after each $U$ the coordinates are $\ge1$ when $0\le h_{c-1}\le 2c-2$.)
+Condition (M2) holds if and only if $h_u=0$. Moreover $h_c=h_{c-1}+1+m$ if $z_c=A^m$, and $h_c=h_{c-1}+1-m$ if $z_c=D^m$.
+
+Conversely, given $(h_c)\in\mathcal H_u$, put $z_c=A^{\,h_c-h_{c-1}-1}$ if $h_c\ge h_{c-1}+2$, and
+$z_c=D^{\,h_{c-1}+1-h_c}$ otherwise. Then $w=Uz_1\cdots Uz_u$ satisfies (M1) and (M2) by the computation above.
+It satisfies (M3) because the runs $z_c$ are pure and are separated by letters $U$; the factors $UA,AU,UD,DU$ are allowed.
+The two constructions are mutually inverse. The number of $A$'s is $\sum_c(h_c-h_{c-1}-1)^+$, and $\#D=\#U+\#A=u+\#A$
+because the path ends at height $0$. For $u=0$ the only path is the empty one.
+\end{proof}
+
+Since $h_u=0\le h_{u-1}+1$, the last column never contains an $A$. Define, for $u\ge0$,
+\[
+W_u(q)=\sum_{(h_c)\in\mathcal H_u}q^{\sum_{c=1}^{u}(h_c-h_{c-1}-1)^+} .
+\]
+By Lemma~\ref{lem:columns}, $\sum_{k}a(n,k)q^k$ is the coefficient of $t^{\,n-k}$ (i.e., $u=n-k$) in
+\begin{equation}\label{eq:W}
+\sum_{n,k}a(n,k)\,t^{n-k}q^k=\sum_{u\ge0}t^u\,W_u(q).
+\end{equation}
+
+\section{Transfer vectors}
+
+For $c\ge0$ and $0\le j\le 2c$ let
+\[
+v_c(j)=\sum q^{\sum_{i=1}^{c}(h_i-h_{i-1}-1)^+},
+\]
+summed over all $(h_0,\dots,h_c)$ with $h_0=0$, $h_c=j$ and $0\le h_i\le 2i$. Thus $v_0=(1)$, and
+$W_u=\sum_{j}v_{u-1}(j)$ for $u\ge1$, since the last step to $h_u=0$ has weight $q^0$.
+
+\begin{lemma}\label{lem:transfer}
+For $c\ge1$:
+\begin{enumerate}
+\item[(a)] $v_c(j)=\sum_{i=0}^{2c-2}q^{(j-i-1)^+}v_{c-1}(i)$ for $0\le j\le 2c$;
+\item[(b)] $v_c(0)=v_c(1)=\sum_{i=0}^{2c-2}v_{c-1}(i)$;
+\item[(c)] $v_c(j+1)-(1+q)\,v_c(j)+q\,v_c(j-1)=(q-1)\,v_{c-1}(j-1)$ for $1\le j\le 2c-1$.
+\end{enumerate}
+Moreover, $v_{c-1}$ together with (b) and (c) determines $v_c$ uniquely.
+\end{lemma}
+
+\begin{proof}
+(a) is the definition, split by the value $h_{c-1}=i$. (b) holds because $(j-i-1)^+=0$ for $j\le1$.
+For (c), fix $i$ and put $K(i,j)=q^{(j-i-1)^+}$ and $\Delta(i,j)=K(i,j+1)-(1+q)K(i,j)+qK(i,j-1)$.
+With $d=j-i$:
+if $d\le0$, all three values are $1$ and $\Delta=0$;
+if $d=1$, $\Delta=q-(1+q)+q=q-1$;
+if $d\ge2$, $\Delta=q^{d}-(1+q)q^{d-1}+q\,q^{d-2}=0$.
+Hence $\Delta(i,j)=(q-1)[\,i=j-1\,]$, and applying (a) to $j-1,j,j+1$ (all in $[0,2c]$) gives (c).
+Finally, (b) gives $v_c(0)$ and $v_c(1)$, and (c) for $j=1,2,\dots,2c-1$ successively gives $v_c(2),\dots,v_c(2c)$.
+\end{proof}
+
+\section{Matchings counted by the enclosure of the first arc}
+
+For $m\ge1$ and $0\le r\le 2m-2$ let
+\[
+A_m(r)=\sum_{\substack{M\in\Match[2m]\\ (1,\,r+2)\in M}}q^{\nest(M)} ,
+\]
+the nesting-weighted number of matchings of $[2m]$ whose first arc encloses exactly $r$ points.
+
+\begin{lemma}\label{lem:key}
+$A_{c+1}(j)=v_c(j)$ for all $c\ge0$ and $0\le j\le2c$.
+\end{lemma}
+
+We prove this by showing that $A$ satisfies the relations (b) and (c) of Lemma~\ref{lem:transfer} with $A_c$ in place of
+$v_{c-1}$. Since $A_1(0)=1=v_0(0)$, Lemma~\ref{lem:key} then follows by induction on $c$, using the
+uniqueness part of Lemma~\ref{lem:transfer}.
+
+\subsection{Relation (b)}
+In a matching of $[2c+2]$ containing the arc $(1,2)$, this arc nests over nothing, and nothing nests over it.
+The same holds for the arc $(1,3)$: the point $2$ is matched to a point $>3$, and no arc can contain $(1,3)$.
+Deleting the first arc is therefore a $\nest$-preserving bijection onto $\Match[2c]$, so
+$A_{c+1}(0)=A_{c+1}(1)=N_c(q):=\sum_{M\in\Match[2c]}q^{\nest(M)}$. Grouping the matchings of $[2c]$ by the enclosure
+of their first arc gives $\sum_{i}A_c(i)=N_c(q)$, and this is relation (b).
+
+\subsection{Hermite histories}
+We use the standard encoding of matchings by weighted paths \cite{Flajolet,Viennot}. Let $M\in\Match[2m]$.
+Scan $t=1,\dots,2m$. If $t$ is a left endpoint, record an up step.
+If $t$ is the right endpoint of an arc $\alpha$, record a down step, from the height $h$ equal to the number of arcs
+open just before $t$ ($\alpha$ included). Give this down step the label
+\[
+\ell_t=\#\{\beta \text{ open before } t:\ \text{left}(\beta)<\text{left}(\alpha)\}\in\{0,1,\dots,h-1\}.
+\]
+Every such $\beta$ nests over $\alpha$. Conversely, each nesting pair is seen exactly once, at the right end of its inner arc.
+Hence $\nest(M)=\sum_t\ell_t$. The map is a bijection between $\Match[2m]$ and Dyck paths of length $2m$ whose down steps from height $h$
+carry labels in $\{0,\dots,h-1\}$. Indeed, the label says which open arc to close: the one with exactly $\ell$ older open arcs.
+
+For $L\ge0$ and $a,b\ge0$ let $P_L(a\to b)$ be the sum over paths of length $L$ from height $a$ to height $b$, with steps $\pm1$
+and staying $\ge0$, of $\prod_{\text{down steps}}\qi{h}$, where $h$ is the starting height of the down step. Put $p_L(b)=P_L(0\to b)$. Then
+$N_m(q)=p_{2m}(0)$, and Flajolet's theorem \cite{Flajolet} gives
+\begin{equation}\label{eq:flajolet}
+\sum_{m\ge0}t^mN_m(q)=\sum_{\text{Dyck paths}}\ \prod_{\text{down steps}}t\,\qi{h}
+=\cfrac{1}{1-\cfrac{t\qi1}{1-\cfrac{t\qi2}{1-\cdots}}}.
+\end{equation}
+
+\paragraph{Reversal.} $P_L(b\to0)=\qi{b}!\,P_L(0\to b)$. Reverse a path $\gamma$ from $b$ to $0$. Let $U_h$ and $D_h$
+be the numbers of up steps $h-1\to h$ and down steps $h\to h-1$ in $\gamma$. Then $D_h-U_h=1$ for $1\le h\le b$ and $0$
+otherwise. The down steps of the reversed path are the up steps of $\gamma$, so
+$\mathrm{wt}(\gamma)=\prod_h\qi h^{D_h}=\prod_h\qi h^{U_h}\cdot\prod_{h=1}^{b}\qi h=\mathrm{wt}(\gamma^{\mathrm{rev}})\,\qi b!$.
+
+\paragraph{The first arc.} Let $(1,r+2)\in M$. While arc $1$ is open it is the oldest open arc. A down step has label $0$
+exactly when it closes the oldest open arc. So $r+2$ is the first time with a label $0$:
+all down steps at times $2,\dots,r+1$ have labels $\ge1$, and time $r+2$ is a down step with label $0$, from height $b+1$
+to $b$ for some $b\ge0$. On the segment of times $2,\dots,r+1$, subtract $1$ from every height and every label.
+This gives a bijection with labelled paths of length $r$ from $0$ to $b$, and it multiplies the weight by $q^{-1}$ for each down step.
+There are $(r-b)/2$ down steps. After time $r+2$ the history is an arbitrary labelled path from $b$ to $0$ of length $2m-2-r$. Hence
+\begin{equation}\label{eq:Aformula}
+A_m(r)=\sum_{b\ge0}q^{(r-b)/2}\,p_r(b)\,P_{2m-2-r}(b\to0)=\sum_{b\ge0}q^{(r-b)/2}\,\qi b!\,p_r(b)\,p_{2m-2-r}(b).
+\end{equation}
+
+\subsection{An inner product}
+Let $H_0=1$ and $xH_b=H_{b+1}+\qi bH_{b-1}$ ($H_{-1}=0$). These are monic $q$-Hermite polynomials.
+By induction on $L$ (look at the last step of a path), $x^L=\sum_b p_L(b)H_b$.
+On $\mathbb Z[q^{\pm1/2}][x]$ define the symmetric bilinear form
+\[
+\Bigl\langle\sum_b r_bH_b,\ \sum_b s_bH_b\Bigr\rangle=\sum_b\qi b!\,q^{-b/2}\,r_b\,s_b .
+\]
+Then \eqref{eq:Aformula} reads
+\begin{equation}\label{eq:Aform}
+A_m(r)=q^{r/2}\,\bigl\langle x^r,\ x^{2m-2-r}\bigr\rangle .
+\end{equation}
+
+\begin{lemma}\label{lem:bilinear}
+For all polynomials $r,s$:
+\[
+q\langle x^2r,s\rangle-(1+q)\,q^{1/2}\langle xr,xs\rangle+q\langle r,x^2s\rangle=(q-1)\langle r,s\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+By bilinearity it suffices to take $r=H_a$ and $s=H_b$. We have $xH_a=H_{a+1}+\qi aH_{a-1}$ and
+$x^2H_a=H_{a+2}+(\qi{a+1}+\qi a)H_a+\qi a\qi{a-1}H_{a-2}$. All terms vanish unless $|a-b|\in\{0,2\}$.
+
+If $b=a$: $\langle x^2H_a,H_a\rangle=\langle H_a,x^2H_a\rangle=(\qi{a+1}+\qi a)\qi a!\,q^{-a/2}$ and
+$q^{1/2}\langle xH_a,xH_a\rangle=q^{1/2}\bigl(\qi{a+1}!\,q^{-(a+1)/2}+\qi a^2\qi{a-1}!\,q^{-(a-1)/2}\bigr)
+=\qi a!\,q^{-a/2}(\qi{a+1}+q\qi a)$. The left side is
+\[
+\qi a!\,q^{-a/2}\bigl[2q(\qi{a+1}+\qi a)-(1+q)(\qi{a+1}+q\qi a)\bigr]
+=\qi a!\,q^{-a/2}(q-1)(\qi{a+1}-q\qi a)=(q-1)\qi a!\,q^{-a/2},
+\]
+because $\qi{a+1}=1+q\qi a$. This is $(q-1)\langle H_a,H_a\rangle$.
+
+If $b=a+2$: $\langle x^2H_a,H_{a+2}\rangle=\qi{a+2}!\,q^{-(a+2)/2}$,
+$\langle xH_a,xH_{a+2}\rangle=\qi{a+2}\,\qi{a+1}!\,q^{-(a+1)/2}$ and
+$\langle H_a,x^2H_{a+2}\rangle=\qi{a+2}\qi{a+1}\,\qi a!\,q^{-a/2}$. The left side equals
+$\qi{a+2}!\,q^{-a/2}\,(1-(1+q)+q)=0=(q-1)\langle H_a,H_{a+2}\rangle$.
+The case $a=b+2$ follows by symmetry, since both sides are symmetric in $(r,s)$.
+\end{proof}
+
+\subsection{Relation (c)}
+Let $1\le j\le2c-1$ and put $r=x^{j-1}$, $s=x^{2c-1-j}$. By \eqref{eq:Aform} with $m=c+1$ and $m=c$,
+\[
+A_{c+1}(j+1)-(1+q)A_{c+1}(j)+qA_{c+1}(j-1)
+=q^{(j-1)/2}\Bigl[q\langle x^2r,s\rangle-(1+q)q^{1/2}\langle xr,xs\rangle+q\langle r,x^2s\rangle\Bigr],
+\]
+and by Lemma~\ref{lem:bilinear} this equals $q^{(j-1)/2}(q-1)\langle x^{j-1},x^{2c-1-j}\rangle=(q-1)A_c(j-1)$.
+This is relation (c), which completes the proof of Lemma~\ref{lem:key}.
+
+\section{Proof of Theorem~\ref{thm:main}}
+For $u\ge1$, Lemma~\ref{lem:key} gives
+\[
+W_u(q)=\sum_{j=0}^{2u-2}v_{u-1}(j)=\sum_{j=0}^{2u-2}A_u(j)=N_u(q)=\sum_{M\in\Match[2u]}q^{\nest(M)} ,
+\]
+and $W_0=N_0=1$. Combining this with \eqref{eq:W} and \eqref{eq:flajolet} gives \eqref{eq:bivariate}, and taking the
+coefficient of $t^{n-k}q^k$ gives the nesting form of the first equality. For crossings, label each down step
+instead by the number of \emph{younger} open arcs. Each such arc crosses the closed arc, so the same argument gives
+$\sum_{M\in\Match[2m]}q^{\cro(M)}=p_{2m}(0)=N_m(q)$. Hence crossings and nestings are equidistributed for every $m$,
+which is the classical symmetry \cite{dSC,KZ}, and the second equality follows. Finally, put $t=q=x$. \qed
+
+\begin{remark}[symmetry]
+The transfer vectors satisfy $v_c(2c-j)=q^{\,c-j}v_c(j)$. This follows from \eqref{eq:Aform}, which is
+symmetric up to the factor $q^{c-j}$, or by a direct induction from Lemma~\ref{lem:transfer}(a). In the centred
+variable $s=h-c$ the transfer kernel becomes the symmetric kernel $q^{|s-s'|/2}$ on the growing window $|s|\le c$.
+\end{remark}
+
+\begin{remark}
+In the column encoding a path with $u$ letters $U$ corresponds to a matching with $u$ arcs, and its $A$-steps
+correspond to the nestings. The obvious attempt at a direct bijection fails: delete each $A$ together with its matched
+$D$, and record the deleted $D$'s as labels on the preceding $D$. This works for $n\le4$ but breaks at
+$n=5$ (e.g.\ for $UDUAAUDDDD$). The vectors of $A$-run lengths per column also do not match the label vectors of
+Hermite histories. This is why the proof goes through the first-arc statistic $A_m(r)$.
+\end{remark}
+
+\section{Computer verification}
+Two scripts accompany this note (\texttt{verification/} directory). They use exact integer arithmetic and pure Python.
+\begin{itemize}
+\item \texttt{verify\_a230823.py}: (1) direct enumeration of the paths from Definition~\ref{def:path} agrees with the
+column model of Lemma~\ref{lem:columns}, refined by $\#A$, for $n\le11$;
+(2) the column model agrees with Gutkovskiy's continued fraction for $n\le120$;
+(3) $a(n,k)$ equals the number of matchings with $n-k$ arcs and $k$ nestings for all $n\le10$, $n-k\le6$;
+(4) Lemma~\ref{lem:key} holds by brute force over matchings for $c\le5$;
+(5) relations (b) and (c) hold for $A$ for $c\le5$;
+(6) the output agrees with the 27 terms of A230823 and with rows $0$--$12$ of A274404 listed in the OEIS.
+\item \texttt{verify\_hermite\_identity.py}: an exact check of \eqref{eq:Aform} against brute force for $m\le5$, and of
+Lemma~\ref{lem:bilinear} on all basis pairs $H_a,H_b$ with $a,b\le10$.
+\end{itemize}
+All checks pass. Independently, the conjectured identity was checked to order $x^{140}$ during the investigation.
+
+\section{Status of the conjecture}
+On 28 November 2026 the OEIS entry A230823 (revision 29, last edited 16 June 2022) still lists the continued fraction
+as ``(conjecture)''. A search of the literature and of public trackers, made on that date, found no proof:
+\begin{itemize}
+\item web and arXiv searches for ``modified skew Dyck paths'' and A230823, including H.~Prodinger's papers on skew Dyck paths;
+\item the OEIS Open benchmark of formalized OEIS conjectures, and the OEIS folder of google-deepmind/formal-conjectures;
+\item the preregistration tracker the-omega-institute/trureturing, and GitHub-wide issue search for ``A230823''.
+\end{itemize}
+To our knowledge, the result above is new.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, entries A230823, A274372, A274404,
+\url{https://oeis.org}.
+\bibitem{Flajolet} P.~Flajolet, Combinatorial aspects of continued fractions, \emph{Discrete Math.} 32 (1980) 125--161.
+\bibitem{Viennot} G.~Viennot, \emph{Une th\'eorie combinatoire des polyn\^omes orthogonaux g\'en\'eraux}, Lecture notes, UQAM, Montr\'eal, 1983.
+\bibitem{Touchard} J.~Touchard, Sur un probl\`eme de configurations et sur les fractions continues, \emph{Canad. J. Math.} 4 (1952) 2--25.
+\bibitem{Riordan} J.~Riordan, The distribution of crossings of chords joining pairs of $2n$ points on a circle,
+\emph{Math. Comp.} 29 (1975) 215--222.
+\bibitem{ISV} M.~E.~H.~Ismail, D.~Stanton, G.~Viennot, The combinatorics of $q$-Hermite polynomials and the
+Askey--Wilson integral, \emph{European J. Combin.} 8 (1987) 379--392.
+\bibitem{dSC} M.~de Sainte-Catherine, \emph{Couplages et Pfaffiens en combinatoire, physique et informatique},
+Th\`ese, Universit\'e Bordeaux I, 1983.
+\bibitem{KZ} A.~Kasraoui, J.~Zeng, Distribution of crossings, nestings and alignments of two edges in matchings and
+partitions, \emph{Electron. J. Combin.} 13 (2006) R33.
+\end{thebibliography}
+\end{document}
